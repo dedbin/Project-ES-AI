@@ -10,10 +10,11 @@ Erdos-Straus problem:
 where `n > 2` and `x`, `y`, `z` are positive pairwise distinct integers.
 
 This repository does not prove the Erdos-Straus conjecture. It provides a small,
-exact, auditable Milestone 1 plus Milestone 2A toolchain for checking triples,
-solving bounded instances, verifying simple parametric certificate families,
-reporting residue coverage, generating small datasets, and mining conservative
-candidate patterns from checked records.
+exact, auditable Milestone 1, Milestone 2A, and Milestone 2B toolchain for
+checking triples, solving bounded instances, verifying simple parametric
+certificate families, reporting residue coverage, generating small datasets,
+and mining conservative candidate patterns from checked solution records and
+solution banks.
 
 ## Reproducibility Contract
 
@@ -37,10 +38,12 @@ The core triple identity is checked as:
 es/core.py       exact normalization and triple validation
 es/solver.py     deterministic divisor-based solver for small n
 es/certs.py      certificate loading and symbolic verification
+es/bank.py       strict solution-bank JSONL loading
 es/candidates.py mined candidate report structures
 es/coverage.py   residue coverage from accepted certificates
 es/data.py       JSONL dataset generation
 es/patterns.py   deterministic pattern mining and candidate reports
+es/branch_patterns.py branch-aware mining over solution banks
 es/cli.py        argparse command line interface
 certificates/    JSON certificate files
 candidates/      generated candidate reports
@@ -54,6 +57,9 @@ Use Python 3.11+ with `uv`:
 ```powershell
 uv run pytest -q
 ```
+
+This project expects dependencies to be installed through `uv`. Use
+`uv run ...` unless your virtual environment is already active.
 
 `uv run` creates or reuses the project environment from `pyproject.toml` and
 `uv.lock`. In sandboxed Windows environments where the global uv cache or
@@ -177,6 +183,41 @@ Only accepted certificates should be used for residue coverage reports, and even
 then their strength is exactly the strength of the symbolic proof obligations
 implemented in `es/certs.py`.
 
+## Milestone 2B: Solution Bank Mining
+
+Milestone 2B adds a multi-solution JSONL schema and a branch-aware miner. The
+legacy `"terms"` field represents one verified solution for a given `n`. The
+new `"solutions"` field stores a bank of verified triples for one `n`, together
+with `solution_count`, `solver_cap`, `truncated`, `method`, `checked`,
+`is_prime`, and residue metadata. `truncated` means the bounded solver stopped
+after reaching `solver_cap`; it is not a proof that more solutions exist.
+
+The branch-aware miner searches within a solution bank instead of relying on
+the single sorted triple chosen by the older dataset generator. It interpolates
+candidate denominator formulas from bank branches and then sends every complete
+candidate through the symbolic certificate verifier. `accepted` means the
+candidate passed that verifier; empirical samples and support counts are
+diagnostics, not proof.
+
+Generate a small solution bank:
+
+```powershell
+uv run python -m es.cli generate-bank `
+  --limit 100 `
+  --max-solutions 500 `
+  --out temp/bank_100.jsonl
+```
+
+Mine one branch-aware residue class:
+
+```powershell
+uv run python -m es.cli mine-bank-patterns `
+  --data temp/bank_100.jsonl `
+  --modulus 3 `
+  --residue 2 `
+  --out temp/bank_mod3_r2.json
+```
+
 ## Basic Certificates
 
 The bundled `certificates/basic.json` file contains three elementary certificate
@@ -221,11 +262,16 @@ uv run pytest -q
 The repository also supports direct `pytest -q` when the active environment
 already contains the development dependencies.
 
+## Milestone Status
+
+- Milestone 1: complete.
+- Milestone 2A: complete.
+- Milestone 2B: solution bank + branch-aware rediscovery benchmark.
+
 ## Future Work
 
-- multi-solution datasets;
-- solution-bank mining;
-- known-results benchmark;
+- coverage benchmark modulo 840;
+- focused search for prime `n = 1 mod 3` patterns;
 - search for new certificates;
 - Lean formalization;
 - LLM-assisted hypothesis generation outside the runtime package;

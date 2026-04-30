@@ -66,7 +66,7 @@ def test_generate_solution_bank_primes_only(workspace_tmp_path: Path) -> None:
         _assert_bank_record_is_consistent(record, solver_cap=100)
 
 
-def test_load_solution_bank_records_supports_legacy_terms(
+def test_load_solution_bank_records_accepts_legacy_terms_schema(
     workspace_tmp_path: Path,
 ) -> None:
     input_path = workspace_tmp_path / "legacy.jsonl"
@@ -114,7 +114,7 @@ def test_solution_bank_loader_rejects_duplicates(workspace_tmp_path: Path) -> No
         [
             {
                 "n": 5,
-                "solutions": [[2, 5, 10], [10, 5, 2]],
+                "solutions": [[2, 5, 10], [2, 5, 10]],
                 "solution_count": 2,
                 "checked": True,
             }
@@ -122,6 +122,26 @@ def test_solution_bank_loader_rejects_duplicates(workspace_tmp_path: Path) -> No
     )
 
     with pytest.raises(ValueError, match="duplicate solution"):
+        load_solution_bank_records(input_path)
+
+
+def test_solution_bank_loader_rejects_unsorted_new_schema_terms(
+    workspace_tmp_path: Path,
+) -> None:
+    input_path = workspace_tmp_path / "unsorted_solution.jsonl"
+    _write_jsonl(
+        input_path,
+        [
+            {
+                "n": 5,
+                "solutions": [[10, 2, 5]],
+                "solution_count": 1,
+                "checked": True,
+            }
+        ],
+    )
+
+    with pytest.raises(ValueError, match="strictly sorted"):
         load_solution_bank_records(input_path)
 
 
@@ -154,7 +174,7 @@ def test_solution_bank_loader_rejects_bad_solution_count(
         ],
     )
 
-    with pytest.raises(ValueError, match="solution_count does not match"):
+    with pytest.raises(ValueError, match="invalid solution_count"):
         load_solution_bank_records(input_path)
 
 
@@ -196,6 +216,8 @@ def _assert_bank_record_is_consistent(
     solutions = record["solutions"]
     assert isinstance(solutions, list)
     assert record["solution_count"] == len(solutions)
+    if len(solutions) < solver_cap:
+        assert record["truncated"] is False
     assert len(solutions) == len({tuple(solution) for solution in solutions})
     assert record["checked"] is True
 

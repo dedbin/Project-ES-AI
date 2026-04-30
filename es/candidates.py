@@ -22,6 +22,7 @@ class CandidateReport:
     verification_reasons: tuple[str, ...]
     sample_count: int
     samples: tuple[int, ...]
+    support_count: int | None = None
     diagnostics: tuple[str, ...] = ()
 
 
@@ -67,6 +68,11 @@ def candidate_report_to_dict(candidate: CandidateReport) -> dict[str, object]:
         },
         "sample_count": candidate.sample_count,
         "samples": list(candidate.samples),
+        "support_count": (
+            candidate.sample_count
+            if candidate.support_count is None
+            else candidate.support_count
+        ),
         "diagnostics": list(candidate.diagnostics),
     }
 

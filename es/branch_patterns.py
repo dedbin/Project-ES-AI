@@ -81,6 +81,10 @@ def mine_branch_polynomial_candidates(
                 ),
                 sample_count=sample_count,
                 samples=samples,
+                support_count=sample_count,
+                diagnostics=(
+                    f"need at least {min_samples} checked samples; got {sample_count}",
+                ),
             )
         ]
 
@@ -148,10 +152,15 @@ def mine_branch_polynomial_candidates(
                             ),
                             sample_count=sample_count,
                             samples=samples,
+                            support_count=sample_count,
                         )
                     )
                     return reports
 
+                verification_diagnostics = tuple(
+                    f"failed symbolic certificate verification: {reason}"
+                    for reason in verification.reasons
+                )
                 reports.append(
                     CandidateReport(
                         name=name,
@@ -164,6 +173,8 @@ def mine_branch_polynomial_candidates(
                         verification_reasons=verification.reasons,
                         sample_count=sample_count,
                         samples=samples,
+                        support_count=sample_count,
+                        diagnostics=verification_diagnostics,
                     )
                 )
                 report_index += 1

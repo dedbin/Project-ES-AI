@@ -9,7 +9,7 @@ from pathlib import Path
 from sympy import isprime
 
 from es.core import normalize_terms, verify_triple
-from es.solver import solve_n
+from es.solver import solve_n, solve_n_with_limit
 
 
 def _candidate_ns(limit: int, primes_only: bool) -> Iterator[tuple[int, bool]]:
@@ -52,10 +52,10 @@ def _solution_bank_record(
     max_solutions: int,
 ) -> dict[str, object]:
     """Build one checked multi-solution bank record."""
-    raw_solutions = solve_n(n, max_solutions=max_solutions)
+    solve_result = solve_n_with_limit(n, max_solutions=max_solutions)
     normalized_solutions: set[tuple[int, int, int]] = set()
 
-    for terms in raw_solutions:
+    for terms in solve_result.solutions:
         normalized = normalize_terms(terms)
         if not verify_triple(n, normalized):
             msg = f"solver returned an invalid triple for n={n}"
@@ -70,7 +70,7 @@ def _solution_bank_record(
         "solutions": [list(terms) for terms in solutions],
         "solution_count": len(solutions),
         "solver_cap": max_solutions,
-        "truncated": len(solutions) >= max_solutions,
+        "truncated": solve_result.truncated,
         "method": "divisor_solver",
         "checked": checked,
         "n_mod_3": n % 3,

@@ -83,9 +83,11 @@ def _parse_solution_bank_record(
 
     if "solutions" in raw:
         solutions = _parse_solutions(raw["solutions"], n_value, input_path, line_number)
-        if "solution_count" in raw and raw["solution_count"] != len(solutions):
-            msg = f"{input_path}:{line_number}: solution_count does not match solutions"
-            raise ValueError(msg)
+        if "solution_count" in raw:
+            solution_count = raw["solution_count"]
+            if type(solution_count) is not int or solution_count != len(solutions):
+                msg = f"{input_path}:{line_number}: invalid solution_count"
+                raise ValueError(msg)
     elif "terms" in raw:
         terms = _parse_terms(raw["terms"], input_path, line_number)
         solutions = () if terms is None else (terms,)
@@ -121,14 +123,11 @@ def _parse_solutions(
     seen: set[tuple[int, int, int]] = set()
     for index, raw_terms in enumerate(raw_solutions, start=1):
         try:
-            terms = _parse_terms(raw_terms, input_path, line_number)
+            terms = _parse_solution_terms(raw_terms, input_path, line_number)
         except ValueError as exc:
             msg = f"{input_path}:{line_number}: invalid solution {index}: {exc}"
             raise ValueError(msg) from exc
 
-        if terms is None:
-            msg = f"{input_path}:{line_number}: solution {index} must not be null"
-            raise ValueError(msg)
         if terms in seen:
             msg = f"{input_path}:{line_number}: duplicate solution {index}"
             raise ValueError(msg)
@@ -140,6 +139,28 @@ def _parse_solutions(
         solutions.append(terms)
 
     return tuple(sorted(solutions))
+
+
+def _parse_solution_terms(
+    raw_terms: object,
+    input_path: Path,
+    line_number: int,
+) -> tuple[int, int, int]:
+    if not isinstance(raw_terms, list):
+        msg = f"{input_path}:{line_number}: terms must be a list of three integers"
+        raise ValueError(msg)
+
+    terms = _parse_terms(raw_terms, input_path, line_number)
+    if terms is None:
+        msg = f"{input_path}:{line_number}: terms must not be null"
+        raise ValueError(msg)
+
+    raw_tuple = tuple(raw_terms)
+    if raw_tuple != terms:
+        msg = f"{input_path}:{line_number}: terms must be strictly sorted"
+        raise ValueError(msg)
+
+    return terms
 
 
 def _parse_terms(
