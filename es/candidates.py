@@ -108,6 +108,47 @@ def mining_report_to_dict(
     }
 
 
+def branch_mining_report_to_dict(
+    *,
+    input_data: str,
+    input_records: int,
+    selected_records: int,
+    modulus: int,
+    residue: int,
+    candidates: Iterable[CandidateReport],
+    max_degree: int = 2,
+    min_samples: int = 5,
+    max_anchor_records: int = 6,
+    max_anchor_solutions_per_record: int = 100,
+    max_candidates: int = 100,
+    max_coeff_height: int = 10_000,
+    notes: Iterable[str] = (),
+) -> dict[str, object]:
+    """Build a JSON report for branch-aware solution bank mining."""
+    candidate_list = list(candidates)
+    return {
+        "version": 1,
+        "source": "branch_pattern_mining",
+        "input_data": input_data,
+        "input_records": input_records,
+        "selected_records": selected_records,
+        "modulus": modulus,
+        "residue": residue,
+        "options": {
+            "max_degree": max_degree,
+            "min_samples": min_samples,
+            "max_anchor_records": max_anchor_records,
+            "max_anchor_solutions_per_record": max_anchor_solutions_per_record,
+            "max_candidates": max_candidates,
+            "max_coeff_height": max_coeff_height,
+        },
+        "candidates": [
+            candidate_report_to_dict(candidate) for candidate in candidate_list
+        ],
+        "notes": list(notes),
+    }
+
+
 def _verification_reason(candidate: CandidateReport) -> str:
     if candidate.status == "accepted":
         return "passed symbolic certificate verification"

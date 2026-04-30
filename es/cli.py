@@ -7,11 +7,13 @@ import json
 from pathlib import Path
 import sys
 
-from es.candidates import mining_report_to_dict
+from es.bank import load_solution_bank_records
+from es.branch_patterns import mine_branch_polynomial_candidates
+from es.candidates import branch_mining_report_to_dict, mining_report_to_dict
 from es.certs import load_certificates, verify_certificate
 from es.core import normalize_terms, verify_triple
 from es.coverage import coverage_report
-from es.data import generate_solutions
+from es.data import generate_solution_bank, generate_solutions
 from es.patterns import (
     filter_records,
     load_solution_records,
@@ -55,6 +57,13 @@ def _build_parser() -> argparse.ArgumentParser:
     generate_parser.add_argument("--primes-only", action="store_true")
     generate_parser.set_defaults(func=_cmd_generate)
 
+    generate_bank_parser = subparsers.add_parser("generate-bank")
+    generate_bank_parser.add_argument("--limit", type=int, required=True)
+    generate_bank_parser.add_argument("--max-solutions", type=int, default=100)
+    generate_bank_parser.add_argument("--out", required=True)
+    generate_bank_parser.add_argument("--primes-only", action="store_true")
+    generate_bank_parser.set_defaults(func=_cmd_generate_bank)
+
     mine_parser = subparsers.add_parser("mine-patterns")
     mine_parser.add_argument("--data", required=True)
     mine_parser.add_argument("--modulus", type=int, required=True)
@@ -65,6 +74,23 @@ def _build_parser() -> argparse.ArgumentParser:
     mine_parser.add_argument("--max-degree", type=int, default=2)
     mine_parser.add_argument("--max-coeff-height", type=int, default=10_000)
     mine_parser.set_defaults(func=_cmd_mine_patterns)
+
+    mine_bank_parser = subparsers.add_parser("mine-bank-patterns")
+    mine_bank_parser.add_argument("--data", required=True)
+    mine_bank_parser.add_argument("--modulus", type=int, required=True)
+    mine_bank_parser.add_argument("--residue", type=int, required=True)
+    mine_bank_parser.add_argument("--out", required=True)
+    mine_bank_parser.add_argument("--max-degree", type=int, default=2)
+    mine_bank_parser.add_argument("--min-samples", type=int, default=5)
+    mine_bank_parser.add_argument("--max-anchor-records", type=int, default=6)
+    mine_bank_parser.add_argument(
+        "--max-anchor-solutions-per-record",
+        type=int,
+        default=100,
+    )
+    mine_bank_parser.add_argument("--max-candidates", type=int, default=100)
+    mine_bank_parser.add_argument("--max-coeff-height", type=int, default=10_000)
+    mine_bank_parser.set_defaults(func=_cmd_mine_bank_patterns)
 
     return parser
 
@@ -118,6 +144,17 @@ def _cmd_generate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_generate_bank(args: argparse.Namespace) -> int:
+    generate_solution_bank(
+        args.limit,
+        args.out,
+        max_solutions=args.max_solutions,
+        primes_only=args.primes_only,
+    )
+    print(f"wrote: {args.out}")
+    return 0
+
+
 def _cmd_mine_patterns(args: argparse.Namespace) -> int:
     records = load_solution_records(args.data)
     selected = filter_records(
@@ -166,6 +203,66 @@ def _cmd_mine_patterns(args: argparse.Namespace) -> int:
     needs_review = sum(item.status == "needs_review" for item in candidates)
     print(f"input records: {len(records)}")
     print(f"selected records: {len(selected)}")
+    print(f"candidates: {len(candidates)}")
+    print(f"accepted: {accepted}")
+    print(f"rejected: {rejected}")
+    print(f"needs_review: {needs_review}")
+    print(f"wrote: {args.out}")
+    return 0
+
+
+def _cmd_mine_bank_patterns(args: argparse.Namespace) -> int:
+    records = load_solution_bank_records(args.data)
+    selected_records = [
+        record
+        for record in records
+        if record.checked
+        and record.solutions
+        and record.n % args.modulus == args.residue
+    ]
+    candidates = mine_branch_polynomial_candidates(
+        records,
+        modulus=args.modulus,
+        residue=args.residue,
+        max_degree=args.max_degree,
+        min_samples=args.min_samples,
+        max_anchor_records=args.max_anchor_records,
+        max_anchor_solutions_per_record=args.max_anchor_solutions_per_record,
+        max_candidates=args.max_candidates,
+        max_coeff_height=args.max_coeff_height,
+    )
+    notes = []
+    if not selected_records:
+        notes.append("no checked solution-bank records selected for this residue")
+
+    report = branch_mining_report_to_dict(
+        input_data=args.data,
+        input_records=len(records),
+        selected_records=len(selected_records),
+        modulus=args.modulus,
+        residue=args.residue,
+        candidates=candidates,
+        max_degree=args.max_degree,
+        min_samples=args.min_samples,
+        max_anchor_records=args.max_anchor_records,
+        max_anchor_solutions_per_record=args.max_anchor_solutions_per_record,
+        max_candidates=args.max_candidates,
+        max_coeff_height=args.max_coeff_height,
+        notes=notes,
+    )
+
+    output_path = Path(args.out)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+
+    accepted = sum(item.status == "accepted" for item in candidates)
+    rejected = sum(item.status == "rejected" for item in candidates)
+    needs_review = sum(item.status == "needs_review" for item in candidates)
+    print(f"input records: {len(records)}")
+    print(f"selected records: {len(selected_records)}")
     print(f"candidates: {len(candidates)}")
     print(f"accepted: {accepted}")
     print(f"rejected: {rejected}")
