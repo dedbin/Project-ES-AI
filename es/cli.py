@@ -3,12 +3,20 @@
 from __future__ import annotations
 
 import argparse
+import json
+from pathlib import Path
 import sys
 
+from es.candidates import mining_report_to_dict
 from es.certs import load_certificates, verify_certificate
 from es.core import normalize_terms, verify_triple
 from es.coverage import coverage_report
 from es.data import generate_solutions
+from es.patterns import (
+    filter_records,
+    load_solution_records,
+    mine_candidate_for_residue,
+)
 from es.solver import solve_n
 
 
@@ -46,6 +54,17 @@ def _build_parser() -> argparse.ArgumentParser:
     generate_parser.add_argument("--out", required=True)
     generate_parser.add_argument("--primes-only", action="store_true")
     generate_parser.set_defaults(func=_cmd_generate)
+
+    mine_parser = subparsers.add_parser("mine-patterns")
+    mine_parser.add_argument("--data", required=True)
+    mine_parser.add_argument("--modulus", type=int, required=True)
+    mine_parser.add_argument("--residue", type=int, required=True)
+    mine_parser.add_argument("--out", required=True)
+    mine_parser.add_argument("--primes-only", action="store_true")
+    mine_parser.add_argument("--min-samples", type=int, default=5)
+    mine_parser.add_argument("--max-degree", type=int, default=2)
+    mine_parser.add_argument("--max-coeff-height", type=int, default=10_000)
+    mine_parser.set_defaults(func=_cmd_mine_patterns)
 
     return parser
 
@@ -95,6 +114,62 @@ def _cmd_coverage(args: argparse.Namespace) -> int:
 
 def _cmd_generate(args: argparse.Namespace) -> int:
     generate_solutions(args.limit, args.out, primes_only=args.primes_only)
+    print(f"wrote: {args.out}")
+    return 0
+
+
+def _cmd_mine_patterns(args: argparse.Namespace) -> int:
+    records = load_solution_records(args.data)
+    selected = filter_records(
+        records,
+        checked_only=True,
+        primes_only=args.primes_only,
+        residue_modulus=args.modulus,
+        residue=args.residue,
+    )
+    candidate = mine_candidate_for_residue(
+        selected,
+        modulus=args.modulus,
+        residue=args.residue,
+        max_degree=args.max_degree,
+        min_samples=args.min_samples,
+        max_coeff_height=args.max_coeff_height,
+    )
+    candidates = [] if candidate is None else [candidate]
+    notes = []
+    if candidate is None:
+        notes.append("no checked records selected for this residue")
+
+    report = mining_report_to_dict(
+        input_data=args.data,
+        input_records=len(records),
+        selected_records=len(selected),
+        modulus=args.modulus,
+        residue=args.residue,
+        candidates=candidates,
+        primes_only=args.primes_only,
+        min_samples=args.min_samples,
+        max_degree=args.max_degree,
+        max_coeff_height=args.max_coeff_height,
+        notes=notes,
+    )
+
+    output_path = Path(args.out)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+
+    accepted = sum(item.status == "accepted" for item in candidates)
+    rejected = sum(item.status == "rejected" for item in candidates)
+    needs_review = sum(item.status == "needs_review" for item in candidates)
+    print(f"input records: {len(records)}")
+    print(f"selected records: {len(selected)}")
+    print(f"candidates: {len(candidates)}")
+    print(f"accepted: {accepted}")
+    print(f"rejected: {rejected}")
+    print(f"needs_review: {needs_review}")
     print(f"wrote: {args.out}")
     return 0
 

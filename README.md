@@ -10,9 +10,10 @@ Erdos-Straus problem:
 where `n > 2` and `x`, `y`, `z` are positive pairwise distinct integers.
 
 This repository does not prove the Erdos-Straus conjecture. It provides a small,
-exact, auditable Milestone 1 toolchain for checking triples, solving bounded
-instances, verifying simple parametric certificate families, reporting residue
-coverage, and generating small datasets for later pattern mining.
+exact, auditable Milestone 1 plus Milestone 2A toolchain for checking triples,
+solving bounded instances, verifying simple parametric certificate families,
+reporting residue coverage, generating small datasets, and mining conservative
+candidate patterns from checked records.
 
 ## Reproducibility Contract
 
@@ -36,10 +37,13 @@ The core triple identity is checked as:
 es/core.py       exact normalization and triple validation
 es/solver.py     deterministic divisor-based solver for small n
 es/certs.py      certificate loading and symbolic verification
+es/candidates.py mined candidate report structures
 es/coverage.py   residue coverage from accepted certificates
 es/data.py       JSONL dataset generation
+es/patterns.py   deterministic pattern mining and candidate reports
 es/cli.py        argparse command line interface
 certificates/    JSON certificate files
+candidates/      generated candidate reports
 tests/           pytest test suite
 ```
 
@@ -149,6 +153,30 @@ Generate only prime `n` records:
 uv run python -m es.cli generate --limit 20 --out temp/readme_prime_solutions_20.jsonl --primes-only
 ```
 
+Mine simple polynomial candidate patterns from generated data:
+
+```powershell
+uv run python -m es.cli mine-patterns --data data/solutions_100.jsonl --modulus 6 --residue 5 --out candidates/patterns_mod6_r5.json
+```
+
+Pattern mining is hypothesis generation, not proof of the full conjecture. The
+miner loads JSONL records, rechecks every checked triple exactly, groups records
+by residue class, fits low-degree rational polynomial formulas to sorted
+denominator positions, and then sends every complete candidate through the
+symbolic certificate verifier.
+
+Candidate statuses mean:
+
+- `accepted`: the current symbolic verifier accepted the candidate certificate.
+- `rejected`: candidate validation or symbolic verification failed.
+- `needs_review`: empirical structure was present, but the miner did not produce
+  enough symbolic evidence for acceptance.
+
+Generated datasets and fitted patterns do not prove the Erdos-Straus conjecture.
+Only accepted certificates should be used for residue coverage reports, and even
+then their strength is exactly the strength of the symbolic proof obligations
+implemented in `es/certs.py`.
+
 ## Basic Certificates
 
 The bundled `certificates/basic.json` file contains three elementary certificate
@@ -178,8 +206,9 @@ divisibility by 2 and by the two easy classes modulo 3:
 Their union covers `[0, 2, 3, 4, 5]` modulo 6. The only uncovered residue is
 `1 mod 6`: numbers that are odd, not divisible by 3, and not in the easy
 `2 mod 3` family. This makes `1 mod 6` the first interesting search zone after
-the bundled elementary certificates are exhausted. It is a search target, not a
-claim of unsolved status for every integer in that class.
+the bundled elementary certificates are exhausted. Prime `n` with `n = 1 mod 3`
+are a natural empirical filter, but this is a search target, not a claim of
+unsolved status for every integer in that class.
 
 ## Development Checks
 
@@ -194,7 +223,9 @@ already contains the development dependencies.
 
 ## Future Work
 
-- pattern mining from generated data;
+- multi-solution datasets;
+- solution-bank mining;
+- known-results benchmark;
 - search for new certificates;
 - Lean formalization;
 - LLM-assisted hypothesis generation outside the runtime package;
