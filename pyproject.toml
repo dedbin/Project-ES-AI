@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "es-ai-lab"
+version = "0.1.0"
+description = "Exact-arithmetic research workbench for the Erdős-Straus problem."
+requires-python = ">=3.11"
+dependencies = [
+  "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.setuptools.packages.find]
+include = ["es*"]
