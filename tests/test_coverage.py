@@ -1,5 +1,5 @@
 from es.certs import load_certificates
-from es.coverage import coverage_report
+from es.coverage import coverage_delta, coverage_report
 
 
 def test_coverage_modulo_6_for_basic_certificates() -> None:
@@ -7,3 +7,12 @@ def test_coverage_modulo_6_for_basic_certificates() -> None:
 
     assert report["covered"] == [0, 2, 3, 4, 5]
     assert report["uncovered"] == [1]
+
+
+def test_coverage_delta_reports_newly_covered_residues() -> None:
+    report = coverage_delta([], load_certificates("certificates/basic.json"), 6)
+
+    assert report["base_covered"] == []
+    assert report["new_covered"] == [0, 2, 3, 4, 5]
+    assert report["newly_covered"] == [0, 2, 3, 4, 5]
+    assert report["still_uncovered"] == [1]

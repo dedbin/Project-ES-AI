@@ -36,5 +36,32 @@ def coverage_report(certificates: list[Certificate], modulus: int) -> dict[str, 
     }
 
 
+def coverage_delta(
+    base_certificates: list[Certificate],
+    new_certificates: list[Certificate],
+    modulus: int,
+) -> dict[str, object]:
+    """Compare base residue coverage against base plus accepted new certificates."""
+    base_report = coverage_report(base_certificates, modulus)
+    combined_report = coverage_report(base_certificates + new_certificates, modulus)
+
+    base_covered = set(_int_list(base_report["covered"]))
+    new_covered = set(_int_list(combined_report["covered"]))
+    return {
+        "modulus": modulus,
+        "base_covered": sorted(base_covered),
+        "new_covered": sorted(new_covered),
+        "newly_covered": sorted(new_covered - base_covered),
+        "still_uncovered": sorted(set(range(modulus)) - new_covered),
+    }
+
+
 def _covered_by_any(residue: int, certificates: list[Certificate]) -> bool:
     return any(residue % cert.modulus in cert.residues for cert in certificates)
+
+
+def _int_list(value: object) -> list[int]:
+    if not isinstance(value, list):
+        msg = "coverage field must be a list"
+        raise TypeError(msg)
+    return [int(item) for item in value]
