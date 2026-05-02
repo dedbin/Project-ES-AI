@@ -298,6 +298,42 @@ def test_mine_patterns_cli_writes_report(workspace_tmp_path: Path) -> None:
     assert report["options"]["max_coeff_height"] == 10000
 
 
+def test_existing_mine_patterns_still_accepts_legacy_dataset(
+    workspace_tmp_path: Path,
+) -> None:
+    data_path = workspace_tmp_path / "legacy_terms.jsonl"
+    output_path = workspace_tmp_path / "legacy_candidate.json"
+    _write_jsonl(
+        data_path,
+        [
+            {
+                "n": record.n,
+                "terms": list(record.terms or ()),
+                "checked": record.checked,
+            }
+            for record in _known_mod_3_eq_2_records()
+        ],
+    )
+
+    exit_code = main(
+        [
+            "mine-patterns",
+            "--data",
+            str(data_path),
+            "--modulus",
+            "3",
+            "--residue",
+            "2",
+            "--out",
+            str(output_path),
+        ]
+    )
+
+    assert exit_code == 0
+    report = json.loads(output_path.read_text(encoding="utf-8"))
+    assert report["candidates"][0]["status"] == "accepted"
+
+
 def test_mine_patterns_cli_primes_only_writes_filtered_report(
     workspace_tmp_path: Path,
 ) -> None:

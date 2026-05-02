@@ -1,11 +1,20 @@
 """Deterministic divisor-based solver for small Erdős-Straus instances."""
 
 from collections.abc import Mapping
+from dataclasses import dataclass
 from functools import lru_cache
 
 from sympy import factorint
 
 from es.core import normalize_terms, verify_triple
+
+
+@dataclass(frozen=True)
+class SolveResult:
+    """Bounded solver output with an explicit early-stop flag."""
+
+    solutions: tuple[tuple[int, int, int], ...]
+    truncated: bool
 
 
 def _divisors_from_factorization(factors: Mapping[int, int]) -> tuple[int, ...]:
@@ -42,10 +51,10 @@ def _divisors_of_square(value: int) -> tuple[int, ...]:
     return _divisors_from_factorization(_square_factorization(value))
 
 
-def solve_n(n: int, max_solutions: int = 1) -> list[tuple[int, int, int]]:
-    """Find verified triples for one small n by the classical divisor reduction."""
+def solve_n_with_limit(n: int, max_solutions: int = 1) -> SolveResult:
+    """Find verified triples and report whether the search stopped at the cap."""
     if type(n) is not int or n <= 2 or max_solutions <= 0:
-        return []
+        return SolveResult(solutions=(), truncated=False)
 
     solutions: list[tuple[int, int, int]] = []
     seen: set[tuple[int, int, int]] = set()
@@ -85,6 +94,11 @@ def solve_n(n: int, max_solutions: int = 1) -> list[tuple[int, int, int]]:
             seen.add(terms)
             solutions.append(terms)
             if len(solutions) >= max_solutions:
-                return solutions
+                return SolveResult(solutions=tuple(solutions), truncated=True)
 
-    return solutions
+    return SolveResult(solutions=tuple(solutions), truncated=False)
+
+
+def solve_n(n: int, max_solutions: int = 1) -> list[tuple[int, int, int]]:
+    """Find verified triples for one small n by the classical divisor reduction."""
+    return list(solve_n_with_limit(n, max_solutions=max_solutions).solutions)
