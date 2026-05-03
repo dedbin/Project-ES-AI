@@ -10,11 +10,11 @@ Erdos-Straus problem:
 where `n > 2` and `x`, `y`, `z` are positive pairwise distinct integers.
 
 This repository does not prove the Erdos-Straus conjecture. It provides a small,
-exact, auditable Milestone 1, Milestone 2A, and Milestone 2B toolchain for
-checking triples, solving bounded instances, verifying simple parametric
-certificate families, reporting residue coverage, generating small datasets,
-and mining conservative candidate patterns from checked solution records and
-solution banks.
+exact, auditable Milestone 1, Milestone 2A, Milestone 2B, Milestone 3A, and
+Milestone 3B toolchain for checking triples, solving bounded instances,
+verifying simple parametric certificate families, reporting residue coverage,
+generating small datasets, and mining conservative candidate patterns from
+checked solution records and solution banks.
 
 ## Reproducibility Contract
 
@@ -44,6 +44,9 @@ es/coverage.py   residue coverage from accepted certificates
 es/data.py       JSONL dataset generation
 es/patterns.py   deterministic pattern mining and candidate reports
 es/branch_patterns.py branch-aware mining over solution banks
+es/support_patterns.py support-guided branch mining orchestration
+es/support_formulas.py support-guided formula ranking helpers
+es/grid_mining.py grid reports over multiple residues
 es/cli.py        argparse command line interface
 certificates/    JSON certificate files
 candidates/      generated candidate reports
@@ -134,6 +137,12 @@ accepted: 3
 rejected: 0
 ```
 
+Check the discovered certificate set:
+
+```powershell
+uv run python -m es.cli check-certs --path certificates/discovered.json
+```
+
 Report residue coverage modulo 6:
 
 ```powershell
@@ -218,6 +227,101 @@ uv run python -m es.cli mine-bank-patterns `
   --out temp/bank_mod3_r2.json
 ```
 
+## Milestone 3A: Modulo-840 Grid Benchmark
+
+Milestone 3A adds grid orchestration over the branch-aware miner. Instead of
+mining one residue at a time, `mine-bank-grid` runs the same conservative
+candidate search over a deterministic list of residue classes and writes one
+auditable JSON report. The report keeps per-residue `accepted`, `rejected`, and
+`needs_review` counts, and it computes coverage deltas only from candidates that
+passed symbolic certificate verification.
+
+Small smoke benchmark:
+
+```powershell
+uv run python -m es.cli generate-bank `
+  --limit 30 `
+  --max-solutions 100 `
+  --out temp/grid_smoke_bank_30.jsonl
+
+uv run python -m es.cli mine-bank-grid `
+  --data temp/grid_smoke_bank_30.jsonl `
+  --modulus 3 `
+  --residues 0,2 `
+  --out temp/grid_smoke_mod3.json
+```
+
+Research benchmark for the classical hard residue classes modulo 840:
+
+```powershell
+uv run python -m es.cli generate-bank `
+  --limit 1000 `
+  --max-solutions 500 `
+  --primes-only `
+  --out temp/prime_bank_1000.jsonl
+
+uv run python -m es.cli mine-bank-grid `
+  --data temp/prime_bank_1000.jsonl `
+  --modulus 840 `
+  --residues 1,49,121,169,289,361 `
+  --base-certs certificates/basic.json `
+  --coverage-modulus 840 `
+  --out temp/mordell_hard_840.json
+```
+
+This is still hypothesis generation and benchmarking. A candidate is a
+mathematical result only if the symbolic verifier accepts its certificate, and
+this project does not claim that the Erdos-Straus conjecture is solved.
+
+## Milestone 3B: Support-Guided Search
+
+Milestone 3B adds an explicit `support` search mode for `mine-bank-grid`. The
+default `strict` mode preserves the original branch-aware behavior. The new
+mode first ranks denominator formulas by empirical support in the solution bank,
+then combines the top formulas into candidate triples, and finally sends every
+complete candidate through symbolic certificate verification.
+
+Support is only a search heuristic. It is not proof. A mined candidate becomes a
+mathematical claim only when its status is `accepted`, which means the symbolic
+certificate verifier accepted integer-valuedness, positivity, pairwise
+distinctness, and the exact identity.
+
+Run a support-guided smoke benchmark:
+
+```powershell
+uv run python -m es.cli mine-bank-grid `
+  --data temp/grid_smoke_bank_30.jsonl `
+  --modulus 3 `
+  --residues 0,2 `
+  --search-mode support `
+  --out temp/grid_support_mod3.json `
+  --accepted-certs-out temp/grid_support_accepted_certs.json
+```
+
+Run a bounded support-guided hard-residue benchmark:
+
+```powershell
+uv run python -m es.cli mine-bank-grid `
+  --data temp/hard_840_all_bank_5000.jsonl `
+  --modulus 840 `
+  --residues 1,49,121,169,289,361 `
+  --search-mode support `
+  --base-certs certificates/basic.json `
+  --coverage-modulus 840 `
+  --accepted-certs-out temp/hard_840_accepted_certs.json `
+  --out temp/hard_840_support_grid.json
+```
+
+Recheck any exported accepted certificates before using them:
+
+```powershell
+uv run python -m es.cli check-certs --path temp/hard_840_accepted_certs.json
+```
+
+The `--accepted-certs-out` file contains only candidates whose status is
+`accepted`; rejected and `needs_review` candidates remain in the grid report for
+auditability but are not exported as certificates.
+
 ## Basic Certificates
 
 The bundled `certificates/basic.json` file contains three elementary certificate
@@ -234,6 +338,29 @@ symbolic identity exactly.
 3. `n_mod_3_eq_2` covers `n >= 5` with `n = 2 mod 3`. Since `(n + 1)/3`
    is integral, it uses `n`, `(n + 1)/3`, and `n(n + 1)/3`; the final two
    terms contribute `3/n`, plus the explicit `1/n` term.
+
+## Discovered Certificates
+
+The `certificates/discovered.json` file contains a symbolic certificate for
+`n = 10 mod 15`, `n >= 25`. It uses
+`n`, `(n + 5)/3`, and `n(n + 5)/15`. Since `n` is divisible by 5 and
+`n = 1 mod 3`, all three terms are integer-valued. The identity is
+symbolically exact:
+
+```text
+1/n + 1/((n + 5)/3) + 1/(n(n + 5)/15) = 4/n
+```
+
+This is a derived/lifted certificate, not an independent breakthrough. It is the
+standard `m = 2 mod 3` certificate lifted through `n = 5m`: substituting
+`m = n/5` into
+`4/m = 1/m + 1/((m + 1)/3) + 1/(m(m + 1)/3)` and scaling by 5 gives the
+displayed formula for `4/n`.
+
+Relative to the basic certificates, this newly covers residue `25` modulo 30
+inside this benchmark framework. This is a partial accepted certificate, not a
+proof of the full conjecture, and it should be cited as derived/lifted rather
+than as standalone mathematical novelty.
 
 ## Why `1 mod 6` Is the First Search Zone
 
@@ -267,6 +394,8 @@ already contains the development dependencies.
 - Milestone 1: complete.
 - Milestone 2A: complete.
 - Milestone 2B: solution bank + branch-aware rediscovery benchmark.
+- Milestone 3A: grid benchmark over multiple branch-aware residues.
+- Milestone 3B: support-guided candidate search with accepted-certificate export.
 
 ## Future Work
 

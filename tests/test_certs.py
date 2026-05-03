@@ -24,6 +24,15 @@ def test_basic_certificates_are_accepted() -> None:
     assert all(report.accepted for report in reports)
 
 
+def test_discovered_certificates_are_accepted() -> None:
+    certificates = load_certificates("certificates/discovered.json")
+    reports = [verify_certificate(certificate) for certificate in certificates]
+    assert [certificate.name for certificate in certificates] == [
+        "n_multiple_5_mod_3_eq_1",
+    ]
+    assert all(report.accepted for report in reports)
+
+
 def test_false_certificate_is_not_accepted() -> None:
     certificate = Certificate(
         name="false_identity",
@@ -106,7 +115,10 @@ def test_certificate_with_one_valid_and_one_invalid_residue_is_rejected() -> Non
         description="The formula works for even n but is not integer-valued for odd n.",
     )
 
-    _assert_rejected_for_reason(certificate, "residue 1: term 1 is not an integer polynomial")
+    _assert_rejected_for_reason(
+        certificate,
+        "residue 1: term 1 is not an integer polynomial",
+    )
 
 
 def test_term_with_zero_denominator_on_residue_is_rejected() -> None:
@@ -123,4 +135,7 @@ def test_term_with_zero_denominator_on_residue_is_rejected() -> None:
         description="The first term is undefined at n=4 before cancellation.",
     )
 
-    _assert_rejected_for_reason(certificate, "term 1 denominator was not proved nonzero")
+    _assert_rejected_for_reason(
+        certificate,
+        "term 1 denominator was not proved nonzero",
+    )

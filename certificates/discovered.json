@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "certificates": [
+    {
+      "name": "n_multiple_5_mod_3_eq_1",
+      "modulus": 15,
+      "residues": [10],
+      "min_n": 25,
+      "terms": [
+        "n",
+        "(n + 5)/3",
+        "n*(n + 5)/15"
+      ],
+      "description": "Covers n divisible by 5 and n == 1 mod 3, for n >= 25."
+    }
+  ]
+}
