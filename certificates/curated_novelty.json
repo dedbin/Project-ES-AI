@@ -1,0 +1,385 @@
+{
+  "certificates": [
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_73_deg_2_0; source modulus 840, source residues 73. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 73,
+      "modulus": 7,
+      "name": "family_mod_7_residues_3_support_candidate_mod_840_residue_73_deg_2_0",
+      "residues": [
+        3
+      ],
+      "terms": [
+        "(2*n + 1)/7",
+        "2*n",
+        "2*n*(2*n + 1)/7"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_151_deg_2_0; source modulus 840, source residues 151. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 151,
+      "modulus": 4,
+      "name": "family_mod_4_residues_3_support_candidate_mod_840_residue_151_deg_2_0",
+      "residues": [
+        3
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "(n + 1)*(n + 5)/16",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_13_deg_2_0; source modulus 840, source residues 13. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 13,
+      "modulus": 8,
+      "name": "family_mod_8_residues_5_support_candidate_mod_840_residue_13_deg_2_0",
+      "residues": [
+        5
+      ],
+      "terms": [
+        "(n + 3)/4",
+        "n*(n + 3)/8",
+        "n*(n + 3)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_19_deg_2_8; source modulus 840, source residues 19. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 19,
+      "modulus": 7,
+      "name": "family_mod_7_residues_5_support_candidate_mod_840_residue_19_deg_2_8",
+      "residues": [
+        5
+      ],
+      "terms": [
+        "2*(n + 2)/7",
+        "2*n",
+        "n*(n + 2)/7"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_13_deg_2_3; source modulus 840, source residues 13. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 13,
+      "modulus": 7,
+      "name": "family_mod_7_residues_6_support_candidate_mod_840_residue_13_deg_2_3",
+      "residues": [
+        6
+      ],
+      "terms": [
+        "2*(n + 1)/7",
+        "2*n",
+        "2*n*(n + 1)/7"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_127_deg_2_0; source modulus 840, source residues 127. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 127,
+      "modulus": 60,
+      "name": "family_mod_60_residues_7_support_candidate_mod_840_residue_127_deg_2_0",
+      "residues": [
+        7
+      ],
+      "terms": [
+        "(n + 53)/4",
+        "(n + 53)*(17*n + 1)/3600",
+        "n*(17*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_37_deg_2_0; source modulus 840, source residues 37. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 37,
+      "modulus": 15,
+      "name": "family_mod_15_residues_7_support_candidate_mod_840_residue_37_deg_2_0",
+      "residues": [
+        7
+      ],
+      "terms": [
+        "2*(2*n + 1)/15",
+        "4*n",
+        "4*n*(2*n + 1)/15"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_151_deg_2_1; source modulus 840, source residues 151. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 151,
+      "modulus": 8,
+      "name": "family_mod_8_residues_7_support_candidate_mod_840_residue_151_deg_2_1",
+      "residues": [
+        7
+      ],
+      "terms": [
+        "3*(n + 1)/8",
+        "3*(n + 1)/4",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_13_deg_2_4; source modulus 840, source residues 13. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 13,
+      "modulus": 20,
+      "name": "family_mod_20_residues_13_support_candidate_mod_840_residue_13_deg_2_4",
+      "residues": [
+        13
+      ],
+      "terms": [
+        "(3*n + 1)/10",
+        "(3*n + 1)/2",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_103_deg_2_0; source modulus 840, source residues 103. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 103,
+      "modulus": 15,
+      "name": "family_mod_15_residues_13_support_candidate_mod_840_residue_103_deg_2_0",
+      "residues": [
+        13
+      ],
+      "terms": [
+        "4*(n + 2)/15",
+        "4*n",
+        "2*n*(n + 2)/15"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_97_deg_2_6; source modulus 840, source residues 97. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 97,
+      "modulus": 40,
+      "name": "family_mod_40_residues_17_support_candidate_mod_840_residue_97_deg_2_6",
+      "residues": [
+        17
+      ],
+      "terms": [
+        "(7*n + 1)/20",
+        "(7*n + 1)/8",
+        "n*(7*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_97_deg_2_0; source modulus 840, source residues 97. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 97,
+      "modulus": 20,
+      "name": "family_mod_20_residues_17_support_candidate_mod_840_residue_97_deg_2_0",
+      "residues": [
+        17
+      ],
+      "terms": [
+        "(n + 3)/4",
+        "n*(n + 3)/10",
+        "n*(n + 3)/2"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_19_deg_2_4; source modulus 840, source residues 19. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 19,
+      "modulus": 24,
+      "name": "family_mod_24_residues_19_support_candidate_mod_840_residue_19_deg_2_4",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "n*(n + 5)/12",
+        "n*(n + 5)/8"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_19_deg_2_9; source modulus 840, source residues 19. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 19,
+      "modulus": 20,
+      "name": "family_mod_20_residues_19_support_candidate_mod_840_residue_19_deg_2_9",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "3*(n + 1)/10",
+        "3*(n + 1)/2",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_151_deg_2_3; source modulus 840, source residues 151. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 151,
+      "modulus": 40,
+      "name": "family_mod_40_residues_31_support_candidate_mod_840_residue_151_deg_2_3",
+      "residues": [
+        31
+      ],
+      "terms": [
+        "(n + 9)/4",
+        "(n + 9)*(9*n + 1)/320",
+        "n*(9*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_73_deg_2_1; source modulus 840, source residues 73. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 73,
+      "modulus": 40,
+      "name": "family_mod_40_residues_33_support_candidate_mod_840_residue_73_deg_2_1",
+      "residues": [
+        33
+      ],
+      "terms": [
+        "(n + 7)/4",
+        "n*(n + 7)/20",
+        "n*(n + 7)/8"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_37_deg_2_1; source modulus 840, source residues 37. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 37,
+      "modulus": 56,
+      "name": "family_mod_56_residues_37_support_candidate_mod_840_residue_37_deg_2_1",
+      "residues": [
+        37
+      ],
+      "terms": [
+        "5*(3*n + 1)/56",
+        "5*(3*n + 1)/4",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_97_deg_2_3; source modulus 840, source residues 97. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 97,
+      "modulus": 56,
+      "name": "family_mod_56_residues_41_support_candidate_mod_840_residue_97_deg_2_3",
+      "residues": [
+        41
+      ],
+      "terms": [
+        "(n + 15)/4",
+        "n*(n + 15)/56",
+        "n*(n + 15)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_43_deg_2_5; source modulus 840, source residues 43. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 43,
+      "modulus": 60,
+      "name": "family_mod_60_residues_43_support_candidate_mod_840_residue_43_deg_2_5",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "(n + 17)/4",
+        "(n + 17)*(53*n + 1)/3600",
+        "n*(53*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_61_deg_2_1; source modulus 840, source residues 61. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 61,
+      "modulus": 84,
+      "name": "family_mod_84_residues_61_support_candidate_mod_840_residue_61_deg_2_1",
+      "residues": [
+        61
+      ],
+      "terms": [
+        "(11*n + 1)/42",
+        "(11*n + 1)/2",
+        "n*(11*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_151_deg_2_4; source modulus 840, source residues 151. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 151,
+      "modulus": 84,
+      "name": "family_mod_84_residues_67_support_candidate_mod_840_residue_151_deg_2_4",
+      "residues": [
+        67
+      ],
+      "terms": [
+        "(5*n + 1)/14",
+        "(5*n + 1)/6",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_73_deg_2_7; source modulus 840, source residues 73. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 73,
+      "modulus": 168,
+      "name": "family_mod_168_residues_73_support_candidate_mod_840_residue_73_deg_2_7",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(23*n + 1)/84",
+        "(23*n + 1)/8",
+        "n*(23*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_157_deg_2_0; source modulus 840, source residues 157. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 157,
+      "modulus": 84,
+      "name": "family_mod_84_residues_73_support_candidate_mod_840_residue_157_deg_2_0",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(n + 11)/4",
+        "n*(n + 11)/42",
+        "n*(n + 11)/2"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_139_deg_2_0; source modulus 840, source residues 139. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 139,
+      "modulus": 140,
+      "name": "family_mod_140_residues_139_support_candidate_mod_840_residue_139_deg_2_0",
+      "residues": [
+        139
+      ],
+      "terms": [
+        "9*(n + 1)/35",
+        "9*(n + 1)",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_151_deg_2_5; source modulus 840, source residues 151. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 151,
+      "modulus": 168,
+      "name": "family_mod_168_residues_151_support_candidate_mod_840_residue_151_deg_2_5",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "(n + 17)/4",
+        "n*(n + 17)/56",
+        "n*(n + 17)/12"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_157_deg_2_4; source modulus 840, source residues 157. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 157,
+      "modulus": 840,
+      "name": "family_mod_840_residues_157_support_candidate_mod_840_residue_157_deg_2_4",
+      "residues": [
+        157
+      ],
+      "terms": [
+        "(107*n + 1)/420",
+        "(107*n + 1)/8",
+        "n*(107*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Reduced family from support_candidate_mod_840_residue_157_deg_2_2; source modulus 840, source residues 157. Novel relative to the current base certificate bank, not a global literature claim.",
+      "min_n": 157,
+      "modulus": 168,
+      "name": "family_mod_168_residues_157_support_candidate_mod_840_residue_157_deg_2_2",
+      "residues": [
+        157
+      ],
+      "terms": [
+        "(n + 11)/4",
+        "(n + 11)*(107*n + 1)/4704",
+        "n*(107*n + 1)/4"
+      ]
+    }
+  ],
+  "coverage_modulus": 840,
+  "source": "family_curation",
+  "version": 1
+}

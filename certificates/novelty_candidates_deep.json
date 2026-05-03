@@ -1,0 +1,859 @@
+{
+  "certificates": [
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 13,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_13_deg_2_0",
+      "residues": [
+        13
+      ],
+      "terms": [
+        "(n + 3)/4",
+        "n*(n + 3)/8",
+        "n*(n + 3)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 13,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_13_deg_2_1",
+      "residues": [
+        13
+      ],
+      "terms": [
+        "(n + 3)/4",
+        "(n + 3)*(3*n + 1)/32",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 13,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_13_deg_2_2",
+      "residues": [
+        13
+      ],
+      "terms": [
+        "(n + 7)/4",
+        "(n + 7)*(3*n + 1)/80",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 13,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_13_deg_2_3",
+      "residues": [
+        13
+      ],
+      "terms": [
+        "2*(n + 1)/7",
+        "2*n",
+        "2*n*(n + 1)/7"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 13,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_13_deg_2_4",
+      "residues": [
+        13
+      ],
+      "terms": [
+        "(3*n + 1)/10",
+        "(3*n + 1)/2",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 13,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_13_deg_2_5",
+      "residues": [
+        13
+      ],
+      "terms": [
+        "(3*n + 1)/8",
+        "(3*n + 1)/4",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_0",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 1)/4",
+        "3*n*(n + 1)/10",
+        "3*n*(n + 1)/2"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_1",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 1)/4",
+        "(n + 1)*(5*n + 1)/16",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_2",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 1)/4",
+        "(n + 1)*(21*n + 1)/80",
+        "n*(21*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_3",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 1)/4",
+        "(n + 1)*(101*n + 1)/400",
+        "n*(101*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_4",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "n*(n + 5)/12",
+        "n*(n + 5)/8"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_5",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "(n + 1)*(n + 5)/16",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_6",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "(n + 5)*(5*n + 1)/96",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_7",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "(n + 5)*(29*n + 1)/576",
+        "n*(29*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_8",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "2*(n + 2)/7",
+        "2*n",
+        "n*(n + 2)/7"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_9",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "3*(n + 1)/10",
+        "3*(n + 1)/2",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 19,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_19_deg_2_10",
+      "residues": [
+        19
+      ],
+      "terms": [
+        "(5*n + 1)/12",
+        "(5*n + 1)/8",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 37,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_37_deg_2_0",
+      "residues": [
+        37
+      ],
+      "terms": [
+        "2*(2*n + 1)/15",
+        "4*n",
+        "4*n*(2*n + 1)/15"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 37,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_37_deg_2_1",
+      "residues": [
+        37
+      ],
+      "terms": [
+        "5*(3*n + 1)/56",
+        "5*(3*n + 1)/4",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 43,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_43_deg_2_0",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "(n + 1)/4",
+        "(n + 1)*(5*n + 1)/16",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 43,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_43_deg_2_1",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "n*(n + 5)/12",
+        "n*(n + 5)/8"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 43,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_43_deg_2_2",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "(n + 1)*(n + 5)/16",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 43,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_43_deg_2_3",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "(n + 5)*(5*n + 1)/96",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 43,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_43_deg_2_4",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "(n + 5)*(29*n + 1)/576",
+        "n*(29*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 43,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_43_deg_2_5",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "(n + 17)/4",
+        "(n + 17)*(53*n + 1)/3600",
+        "n*(53*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 43,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_43_deg_2_6",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "(n + 29)/4",
+        "(n + 29)*(5*n + 1)/576",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 43,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_43_deg_2_7",
+      "residues": [
+        43
+      ],
+      "terms": [
+        "4*(n + 2)/15",
+        "4*n",
+        "2*n*(n + 2)/15"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 61,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_61_deg_2_0",
+      "residues": [
+        61
+      ],
+      "terms": [
+        "(n + 23)/4",
+        "(n + 23)*(11*n + 1)/1008",
+        "n*(11*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 61,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_61_deg_2_1",
+      "residues": [
+        61
+      ],
+      "terms": [
+        "(11*n + 1)/42",
+        "(11*n + 1)/2",
+        "n*(11*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 73,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_73_deg_2_0",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(2*n + 1)/7",
+        "2*n",
+        "2*n*(2*n + 1)/7"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 73,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_73_deg_2_1",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(n + 7)/4",
+        "n*(n + 7)/20",
+        "n*(n + 7)/8"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 73,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_73_deg_2_2",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(n + 7)/4",
+        "(n + 7)*(3*n + 1)/80",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 73,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_73_deg_2_3",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(3*n + 1)/10",
+        "(3*n + 1)/2",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 73,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_73_deg_2_4",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(n + 11)/4",
+        "n*(n + 11)/42",
+        "n*(n + 11)/2"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 73,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_73_deg_2_5",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(n + 11)/4",
+        "(n + 11)*(23*n + 1)/1008",
+        "n*(23*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 73,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_73_deg_2_6",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "4*(n + 2)/15",
+        "4*n",
+        "2*n*(n + 2)/15"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 73,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_73_deg_2_7",
+      "residues": [
+        73
+      ],
+      "terms": [
+        "(23*n + 1)/84",
+        "(23*n + 1)/8",
+        "n*(23*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 97,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_97_deg_2_0",
+      "residues": [
+        97
+      ],
+      "terms": [
+        "(n + 3)/4",
+        "n*(n + 3)/10",
+        "n*(n + 3)/2"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 97,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_97_deg_2_1",
+      "residues": [
+        97
+      ],
+      "terms": [
+        "(n + 3)/4",
+        "(n + 3)*(7*n + 1)/80",
+        "n*(7*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 97,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_97_deg_2_2",
+      "residues": [
+        97
+      ],
+      "terms": [
+        "2*(n + 1)/7",
+        "2*n",
+        "2*n*(n + 1)/7"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 97,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_97_deg_2_3",
+      "residues": [
+        97
+      ],
+      "terms": [
+        "(n + 15)/4",
+        "n*(n + 15)/56",
+        "n*(n + 15)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 97,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_97_deg_2_5",
+      "residues": [
+        97
+      ],
+      "terms": [
+        "2*(2*n + 1)/15",
+        "4*n",
+        "4*n*(2*n + 1)/15"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 97,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_97_deg_2_6",
+      "residues": [
+        97
+      ],
+      "terms": [
+        "(7*n + 1)/20",
+        "(7*n + 1)/8",
+        "n*(7*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 97,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_97_deg_2_7",
+      "residues": [
+        97
+      ],
+      "terms": [
+        "(15*n + 1)/56",
+        "(15*n + 1)/4",
+        "n*(15*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 103,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_103_deg_2_0",
+      "residues": [
+        103
+      ],
+      "terms": [
+        "4*(n + 2)/15",
+        "4*n",
+        "2*n*(n + 2)/15"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 109,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_109_deg_2_0",
+      "residues": [
+        109
+      ],
+      "terms": [
+        "(3*n + 1)/8",
+        "(3*n + 1)/4",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 127,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_127_deg_2_0",
+      "residues": [
+        127
+      ],
+      "terms": [
+        "(n + 53)/4",
+        "(n + 53)*(17*n + 1)/3600",
+        "n*(17*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 139,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_139_deg_2_0",
+      "residues": [
+        139
+      ],
+      "terms": [
+        "9*(n + 1)/35",
+        "9*(n + 1)",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 151,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_151_deg_2_0",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "(n + 5)/4",
+        "(n + 1)*(n + 5)/16",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 151,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_151_deg_2_1",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "3*(n + 1)/8",
+        "3*(n + 1)/4",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 151,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_151_deg_2_2",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "(n + 9)/4",
+        "(n + 1)*(n + 9)/32",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 151,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_151_deg_2_3",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "(n + 9)/4",
+        "(n + 9)*(9*n + 1)/320",
+        "n*(9*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 151,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_151_deg_2_4",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "(5*n + 1)/14",
+        "(5*n + 1)/6",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 151,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_151_deg_2_5",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "(n + 17)/4",
+        "n*(n + 17)/56",
+        "n*(n + 17)/12"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 151,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_151_deg_2_6",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "(n + 17)/4",
+        "(n + 1)*(n + 17)/64",
+        "n*(n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 151,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_151_deg_2_7",
+      "residues": [
+        151
+      ],
+      "terms": [
+        "(n + 17)/4",
+        "(n + 17)*(5*n + 1)/336",
+        "n*(5*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 157,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_157_deg_2_0",
+      "residues": [
+        157
+      ],
+      "terms": [
+        "(n + 11)/4",
+        "n*(n + 11)/42",
+        "n*(n + 11)/2"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 157,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_157_deg_2_1",
+      "residues": [
+        157
+      ],
+      "terms": [
+        "(n + 11)/4",
+        "(n + 11)*(23*n + 1)/1008",
+        "n*(23*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 157,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_157_deg_2_2",
+      "residues": [
+        157
+      ],
+      "terms": [
+        "(n + 11)/4",
+        "(n + 11)*(107*n + 1)/4704",
+        "n*(107*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 157,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_157_deg_2_3",
+      "residues": [
+        157
+      ],
+      "terms": [
+        "(3*n + 1)/8",
+        "(3*n + 1)/4",
+        "n*(3*n + 1)/4"
+      ]
+    },
+    {
+      "description": "Mined deterministic polynomial candidate.",
+      "min_n": 157,
+      "modulus": 840,
+      "name": "support_candidate_mod_840_residue_157_deg_2_4",
+      "residues": [
+        157
+      ],
+      "terms": [
+        "(107*n + 1)/420",
+        "(107*n + 1)/8",
+        "n*(107*n + 1)/4"
+      ]
+    }
+  ],
+  "version": 1
+}

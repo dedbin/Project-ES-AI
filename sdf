@@ -1,0 +1,21 @@
+uv run python -m es.cli novelty-search `
+  --data temp/hard_840_all_bank_5000.jsonl `
+  --modulus 840 `
+  --base certificates/basic.json `
+  --base certificates/discovered.json `
+  --coverage-modulus 840 `
+  --lift-bound 300 `
+  --search-mode support `
+  --max-degree 4 `
+  --min-samples 3 `
+  --max-anchor-records 6 `
+  --max-anchor-solutions-per-record 300 `
+  --formula-candidates-per-position 40 `
+  --max-formula-trials-per-position 200000 `
+  --max-candidate-combinations 250000 `
+  --max-candidates 300 `
+  --max-coeff-height 1000000 `
+  --max-residues-per-run 24 `
+  --out temp/novelty_search_report_deep.json `
+  --checkpoint temp/novelty_search_checkpoint_deep.json `
+  --accepted-certs-out certificates/novelty_candidates_deep.json

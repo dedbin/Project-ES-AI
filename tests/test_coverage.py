@@ -16,3 +16,24 @@ def test_coverage_delta_reports_newly_covered_residues() -> None:
     assert report["new_covered"] == [0, 2, 3, 4, 5]
     assert report["newly_covered"] == [0, 2, 3, 4, 5]
     assert report["still_uncovered"] == [1]
+
+
+def test_discovered_certificate_extends_basic_coverage_modulo_30() -> None:
+    report = coverage_delta(
+        load_certificates("certificates/basic.json"),
+        load_certificates("certificates/discovered.json"),
+        30,
+    )
+
+    assert report["newly_covered"] == [25]
+    assert report["still_uncovered"] == [1, 7, 13, 19]
+
+
+def test_discovered_certificate_extends_basic_coverage_modulo_840() -> None:
+    report = coverage_delta(
+        load_certificates("certificates/basic.json"),
+        load_certificates("certificates/discovered.json"),
+        840,
+    )
+
+    assert report["newly_covered"] == list(range(25, 840, 30))
